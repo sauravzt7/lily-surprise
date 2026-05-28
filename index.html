@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lily Surprise 🌸</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#050505;
+      overflow:hidden;
+      color:white;
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      position:relative;
+    }
+
+    .bg{
+      position:absolute;
+      width:500px;
+      height:500px;
+      background:radial-gradient(circle, rgba(255,105,180,0.25), transparent 70%);
+      filter:blur(50px);
+      animation:pulse 5s infinite ease-in-out;
+    }
+
+    @keyframes pulse{
+      0%{transform:scale(1);}
+      50%{transform:scale(1.15);}
+      100%{transform:scale(1);}
+    }
+
+    .container{
+      z-index:2;
+      text-align:center;
+      width:100%;
+      max-width:420px;
+      padding:20px;
+    }
+
+    .title{
+      font-size:1.8rem;
+      margin-bottom:30px;
+      font-weight:600;
+      line-height:1.5;
+    }
+
+    .gift-box{
+      width:180px;
+      height:180px;
+      margin:auto;
+      border-radius:30px;
+      background:linear-gradient(145deg,#ff5ea8,#ff87c2);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-size:5rem;
+      cursor:pointer;
+      transition:0.5s ease;
+      box-shadow:
+        0 0 30px rgba(255,105,180,0.35),
+        0 0 70px rgba(255,105,180,0.15);
+
+      animation:float 3s infinite ease-in-out;
+    }
+
+    @keyframes float{
+      0%{transform:translateY(0);}
+      50%{transform:translateY(-10px);}
+      100%{transform:translateY(0);}
+    }
+
+    .gift-box:hover{
+      transform:scale(1.05);
+    }
+
+    .hidden{
+      display:none;
+    }
+
+    .photo-card{
+      margin-top:25px;
+      animation:fadeIn 1s ease;
+    }
+
+    .photo{
+      width:270px;
+      height:340px;
+      object-fit:cover;
+      border-radius:28px;
+      border:2px solid rgba(255,255,255,0.15);
+
+      box-shadow:
+        0 0 30px rgba(255,105,180,0.35),
+        0 0 60px rgba(255,105,180,0.15);
+    }
+
+    .message{
+      margin-top:22px;
+      font-size:1rem;
+      line-height:1.8;
+      color:#f3f3f3;
+    }
+
+    .btn{
+      margin-top:28px;
+      padding:14px 24px;
+      border:none;
+      border-radius:999px;
+      background:rgba(255,255,255,0.08);
+      color:white;
+      backdrop-filter:blur(10px);
+      font-size:0.95rem;
+      cursor:pointer;
+      transition:0.3s ease;
+    }
+
+    .btn:hover{
+      transform:scale(1.05);
+      background:rgba(255,255,255,0.15);
+    }
+
+    .lily-container{
+      margin-top:30px;
+      animation:fadeIn 1s ease;
+    }
+
+    .lilies{
+      font-size:4rem;
+      line-height:1.6;
+    }
+
+    .final-text{
+      margin-top:25px;
+      font-size:1rem;
+      line-height:1.8;
+      color:#ffd8ea;
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(20px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    .petal{
+      position:absolute;
+      top:-20px;
+      color:#ffb6d9;
+      animation:fall linear infinite;
+      opacity:0.7;
+      z-index:1;
+    }
+
+    @keyframes fall{
+      to{
+        transform:translateY(110vh) rotate(360deg);
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="bg"></div>
+
+  <div class="container">
+
+    <div class="title">
+      Here's a Lily for you 🌸
+    </div>
+
+    <!-- BOX -->
+    <div class="gift-box" id="giftBox">
+      🎁
+    </div>
+
+    <!-- HER PHOTO -->
+    <div class="photo-card hidden" id="photoCard">
+
+      <img src="converted.jpg" class="photo"/>
+
+      <div class="message">
+        wait...<br>
+        that wasn't the lily i meant 😭
+      </div>
+
+      <button class="btn" id="secondBtn">
+        sorry honest mistake click again
+      </button>
+
+    </div>
+
+    <!-- REAL LILIES -->
+    <div class="lily-container hidden" id="lilyContainer">
+
+      <div class="lilies">
+        🌸 🌸 🌸<br>
+        🌸 🌸 🌸
+      </div>
+
+      <div class="final-text">
+        okay THESE are the lilies.<br><br>
+        but honestly<br>
+        you were prettier anyway ✨
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    const giftBox = document.getElementById("giftBox");
+    const photoCard = document.getElementById("photoCard");
+    const secondBtn = document.getElementById("secondBtn");
+    const lilyContainer = document.getElementById("lilyContainer");
+
+    // First click
+    giftBox.addEventListener("click", () => {
+      giftBox.classList.add("hidden");
+      photoCard.classList.remove("hidden");
+    });
+
+    // Second click
+    secondBtn.addEventListener("click", () => {
+      photoCard.classList.add("hidden");
+      lilyContainer.classList.remove("hidden");
+    });
+
+    // Floating petals
+    function createPetal(){
+      const petal = document.createElement("div");
+      petal.classList.add("petal");
+      petal.innerHTML = "🌸";
+
+      petal.style.left = Math.random() * window.innerWidth + "px";
+      petal.style.fontSize = Math.random() * 20 + 10 + "px";
+      petal.style.animationDuration = Math.random() * 5 + 5 + "s";
+
+      document.body.appendChild(petal);
+
+      setTimeout(() => {
+        petal.remove();
+      }, 10000);
+    }
+
+    setInterval(createPetal, 300);
+
+  </script>
+
+</body>
+</html>
